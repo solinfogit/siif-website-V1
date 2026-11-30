@@ -42,7 +42,7 @@ const ENTIDADES = [
     departamento: "Risaralda",
     municipio: "Pereira",
     url: "https://app-solinfo.siifweb.com/ords/r/siifweb/siif-main/login?p9999_nit_compania=900293512",
-    urlProcesos: "https://new.solinfo.synchrox.com/",
+    urlProcesos: "https://solinfo.synchrox.com/",
     estado: "activo"
   },
   {
