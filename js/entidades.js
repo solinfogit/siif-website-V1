@@ -65,7 +65,7 @@ const ENTIDADES = [
     nombre: "Área Metropolitana Centro Occidente (AMCO)",
     departamento: "Risaralda",
     municipio: "Pereira",
-    url: "",
+    url: "https://app-swb.siifweb.com/ords/r/siifweb/siif-main/login?p9999_nit_compania=891410902",
     urlProcesos: "https://new.servicio-oci.siifweb.com/",
     estado: "activo"
   },
