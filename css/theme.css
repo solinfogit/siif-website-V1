@@ -82,8 +82,6 @@ h1, h2, h3, h4 { letter-spacing: -.02em }
 
 /* ── Marca SIIFWEB+ (plataforma nueva) ── */
 .plus-chip { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; margin-left: .12em; padding: 0; font-family: 'Montserrat', sans-serif; font-size: .78em; font-weight: 800; line-height: 1; color: #fff; border-radius: .38em; background: linear-gradient(135deg, #1E88D9 0%, #0F9D8A 100%); box-shadow: 0 2px 6px rgba(15,157,138,.35); vertical-align: middle; transition: background .2s, color .2s, box-shadow .2s }
-.acc-enter .plus-chip { font-size: .9em; margin-left: calc(-.4rem + .1em) }
-.acc-enter:hover .plus-chip { background: #fff; color: var(--blue); box-shadow: none }
 .brand-plus { display: inline-flex; align-items: center; gap: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--blue); white-space: nowrap }
 .access-item-desc .brand-plus { font-weight: 700 }
 .fl .plus-chip { color: #fff }

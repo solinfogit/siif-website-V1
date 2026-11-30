@@ -42,7 +42,7 @@ const ENTIDADES = [
     departamento: "Risaralda",
     municipio: "Pereira",
     url: "https://app-solinfo.siifweb.com/ords/r/siifweb/siif-main/login?p9999_nit_compania=900293512",
-    urlProcesos: "https://new.solinfo.synchrox.com/",
+    urlProcesos: "https://solinfo.synchrox.com/",
     estado: "activo"
   },
   {
@@ -65,7 +65,7 @@ const ENTIDADES = [
     nombre: "Área Metropolitana Centro Occidente (AMCO)",
     departamento: "Risaralda",
     municipio: "Pereira",
-    url: "",
+    url: "https://app-swb.siifweb.com/ords/r/siifweb/siif-main/login?p9999_nit_compania=891410902",
     urlProcesos: "https://new.servicio-oci.siifweb.com/",
     estado: "activo"
   },
