@@ -2,11 +2,12 @@
 (function () {
   const $search = document.getElementById('acc-search');
   const $dep    = document.getElementById('acc-dep');
+  const $city   = document.getElementById('acc-city');
   const $dir    = document.getElementById('acc-directory');
   const $empty  = document.getElementById('acc-empty');
   const $reset  = document.getElementById('acc-reset');
 
-  const state = { q: '', dep: '' };
+  const state = { q: '', dep: '', city: '' };
 
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({
@@ -39,8 +40,26 @@
       $dep.appendChild(op);
     });
 
+  /* ── Select de ciudades: solo las del departamento elegido (o todas) ── */
+  function fillCities() {
+    const cities = [...new Set(ENTIDADES
+      .filter(e => !state.dep || e.departamento === state.dep)
+      .map(e => e.municipio))].sort((a, b) => a.localeCompare(b, 'es'));
+    if (!cities.includes(state.city)) state.city = '';
+    $city.length = 1;
+    cities.forEach(c => {
+      const op = document.createElement('option');
+      op.value = c;
+      op.textContent = c;
+      $city.appendChild(op);
+    });
+    $city.value = state.city;
+  }
+  fillCities();
+
   function matches(e) {
     if (state.dep && e.departamento !== state.dep) return false;
+    if (state.city && e.municipio !== state.city) return false;
     if (state.q) {
       const hay = norm(e.nombre + ' ' + e.municipio + ' ' + e.departamento);
       if (!hay.includes(norm(state.q))) return false;
@@ -104,11 +123,13 @@
   }
 
   $search.addEventListener('input', () => { state.q = $search.value.trim(); render(); });
-  $dep.addEventListener('change', () => { state.dep = $dep.value; render(); });
+  $dep.addEventListener('change', () => { state.dep = $dep.value; fillCities(); render(); });
+  $city.addEventListener('change', () => { state.city = $city.value; render(); });
   $reset.addEventListener('click', () => {
-    state.q = state.dep = '';
+    state.q = state.dep = state.city = '';
     $search.value = '';
     $dep.value = '';
+    fillCities();
     render();
   });
 

@@ -330,7 +330,7 @@
 /* ═══ Tarjetas v3: ficha institucional ═══
    Una sola superficie: identidad arriba y dos botones minimalistas debajo (sin cajas dentro de la tarjeta).
    --i = orden de la tarjeta, para la entrada escalonada (lo fija acceso.js) */
-.acc-grid { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.25rem }
+.acc-grid { grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 1.25rem }
 .acc-card {
   position: relative;
   overflow: hidden;
@@ -493,4 +493,22 @@ a.acc-enter:focus-visible { outline: 3px solid rgba(18,100,168,.3); outline-offs
   .acc-card { animation: none }
   .acc-card, .acc-card::before, .acc-avatar, .acc-enter, .acc-enter::before, .acc-enter .plus-chip, .acc-enter .acc-go { transition: none }
   .acc-enter--siif::after { display: none }
+}
+
+/* ── Buscador con dos filtros encadenados: departamento → ciudad ── */
+.acc-toolbar { max-width: 980px }
+.acc-select-wrap { flex: 0 0 236px; min-width: 0 }
+.acc-select-wrap + .acc-select-wrap { flex-basis: 200px }
+/* En pantallas angostas: buscador arriba y los dos filtros debajo, lado a lado.
+   Se fija flex-direction: row porque una regla anterior lo pasa a columna y,
+   en columna, el flex de los selects los estira en alto. */
+@media (max-width: 820px) {
+  .acc-toolbar { border-radius: 24px; padding: .6rem }
+  .acc-toolbar-row { flex-direction: row; flex-wrap: wrap; gap: .5rem }
+  .acc-search { flex: 1 1 100%; width: auto }
+  .acc-select-wrap, .acc-select-wrap + .acc-select-wrap { flex: 1 1 calc(50% - .25rem); width: auto; min-width: 0 }
+  .acc-select-wrap select { text-overflow: ellipsis }
+}
+@media (max-width: 460px) {
+  .acc-select-wrap, .acc-select-wrap + .acc-select-wrap { flex: 1 1 100% }
 }
